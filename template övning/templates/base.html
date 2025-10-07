@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ self.heading() }} – MiniSite{% endblock %}</title>
+    <style>
+        body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',sans-serif;margin:0;background:#f7f7fb;color:#111}
+        header,footer{background:#ff0000;color:#fff}
+        header{padding:14px 20px;position:sticky;top:0}
+        .brand{font-weight:700;letter-spacing:.3px}
+        nav a{color:#fff;text-decoration:none;margin-right:14px;opacity:.9}
+        nav a:hover{opacity:1;text-decoration:underline}
+        main{max-width:900px;margin:32px auto;padding:0 20px}
+        .card{background:#fff;border:1px solid #e6e6ee;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.04);padding:18px}
+        h2.page-heading{margin:0 0 12px 0;font-size:1.6rem}
+        footer{margin-top:48px;padding:20px;text-align:center;font-size:.95rem}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">Tinders hemsida</div>
+        <nav>
+            <a href="/">Hem</a>
+            <a href="/about">Om</a>
+            <a href="/contact">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2 class="page-heading">{% block heading %}{% endblock %}</h2>
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    
+</body>
+</html>
