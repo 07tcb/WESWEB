@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Skriv ett inlägg</h2>
+  <form method="post" action="{{ url_for('sign') }}" class="form">
+    <div class="grid">
+      <label>Namn*<br><input type="text" name="name" maxlength="60" required></label>
+      <label>E-post<br><input type="email" name="email" maxlength="50" placeholder="valfritt"></label>
+    </div>
+    <label>Hemsida<br><input type="url" name="homepage" maxlength="200" placeholder="valfritt"></label>
+    <label>Kommentar*<br><textarea name="comment" rows="4" maxlength="500" required></textarea></label>
+    <button type="submit">Spara</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Senaste inlägg</h2>
+  {% if posts %}
+    <ul class="posts">
+      {% for p in posts %}
+        <li class="post">
+          <div class="head"><strong>{{ p.name|e }}</strong> • <time datetime="{{ p.time }}">{{ p.time }}</time></div>
+          <p class="comment">{{ p.comment|e }}</p>
+          <div class="meta">
+            {% if p.email %}<span><a href="mailto:{{ p.email|e }}">{{ p.email|e }}</a></span>{% endif %}
+            {% if p.homepage %}<span><a href="{{ p.homepage|e }}" target="_blank" rel="noopener">{{ p.homepage|e }}</a></span>{% endif %}
+            <span class="id">#{{ p.id }}</span>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Inga inlägg än.</p>
+  {% endif %}
+</section>
+{% endblock %}
